@@ -145,6 +145,9 @@ export interface LinhaSim {
   atoLabel?: string;
   link?: string | null;
   incluido: boolean;
+  /** Só nas linhas do Boletim: como o ato foi achado. Pela matrícula entra
+   *  marcado; só pelo nome entra desmarcado (assinatura ou homônimo). */
+  fonte?: 'matricula' | 'nome';
 }
 
 /** 1 casa decimal, vírgula (pt-BR); inteiro sai sem casa. */
@@ -197,7 +200,7 @@ export function linhasDoBoletim(
     vistos.add(f.atoId);
     const { item, substituto } = itemPadrao(req, `${f.cargo} ${f.unidade}`);
     out.push({
-      id: `f${i}`, origem: 'boletim', req, item, quantidade: 1, substituto,
+      id: `f${i}`, origem: 'boletim', fonte: 'matricula', req, item, quantidade: 1, substituto,
       descricao: `${f.cargo}${f.unidade ? ' — ' + f.unidade : ''}`, atoLabel: f.atoLabel,
       link: f.linkBoletim, incluido: true,
     });
@@ -209,7 +212,7 @@ export function linhasDoBoletim(
     vistos.add(a.id);
     const { item, substituto } = itemPadrao(req, a.ementa);
     out.push({
-      id, origem: 'boletim', req, item, quantidade: 1, substituto,
+      id, origem: 'boletim', fonte: incluido ? 'matricula' : 'nome', req, item, quantidade: 1, substituto,
       descricao: a.ementa, atoLabel: rotuloAto(a), link: a.linkBoletim, incluido,
     });
   };
