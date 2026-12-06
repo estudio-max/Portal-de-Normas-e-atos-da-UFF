@@ -61,7 +61,9 @@ checa_json "/api/jornada"              "'flex' in d and 'pgd' in d"
 checa_json "/api/cooperacao"           "isinstance(d.get('acordos'), list) and len(d['acordos']) > 0"
 checa_json "/api/prazos"               "isinstance(d, (list, dict))"
 checa_json "/api/comissoes"            "isinstance(d.get('corpos'), list) and len(d['corpos']) > 0"
-checa_json "/api/ods"                  "isinstance(d.get('lista'), list) and len(d['lista']) == 17"
+# 18, não 17: as 17 da Agenda 2030 + a ODS 18 brasileira (igualdade étnico-racial),
+# que a API lista de propósito (ver ods() no index_v2.php).
+checa_json "/api/ods"                  "isinstance(d.get('lista'), list) and len(d['lista']) == 18"
 # Políticas: a rota degrada com `indisponivel` quando a tabela não existe, e
 # essa resposta é 200. Aceitar só `politicas` faria o smoke passar num servidor
 # onde o SQL não rodou — por isso o teste exige a lista de verdade.
