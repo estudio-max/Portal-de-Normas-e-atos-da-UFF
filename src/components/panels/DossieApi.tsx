@@ -4,6 +4,8 @@ import * as ds from '../../dataSource';
 import { RecordCard, RecordCardList, DesktopTable } from '../ui/RecordCard';
 import { PageHeader } from '../ui/PageHeader';
 import { requisitosDoAto, requisitosDaFuncao, REQUISITOS, SELO_RSC_ATIVO, type Requisito } from './rscRequisitos';
+import { SIMULADOR_RSC_ATIVO } from './rscPontuacao';
+import SimuladorRSC from './SimuladorRSC';
 
 // Aba "Meu SIAPE": digite a matrícula, receba os atos do Boletim que a citam,
 // com a referência do BS — para instruir processo.
@@ -844,13 +846,20 @@ export default function DossieApi() {
                 : <div className="p-6 text-center text-sm text-slate-600 font-semibold">Nenhum outro ato cita esse nome.</div>}
             </div>
           )}
+
+          {/* Simulação: fica por último de propósito (depois de tudo que o
+              Boletim mostrou) e NÃO entra no documento/PDF — número simulado
+              não se anexa a processo. Só com selo E simulador ligados. */}
+          {SELO_RSC_ATIVO && SIMULADOR_RSC_ATIVO && (
+            <SimuladorRSC funcoes={r.funcoes} atos={r.atos} porNome={r.porNome} divergente={divergente} />
+          )}
         </>
       )}
 
       <p className="text-[12px] text-slate-400 px-1 leading-relaxed">
         <Info className="w-3 h-3 inline mr-1 -mt-0.5" />
         <strong>Material de instrução, não decisão.</strong> Este painel localiza atos publicados e mostra onde eles saíram;
-        ele não apura pontuação e não substitui a análise da comissão avaliadora. A lista não é exaustiva — parte dos atos do
+        a simulação de pontuação é estimativa feita com o que você confirma e não substitui a análise da CRSC-UFF. A lista não é exaustiva — parte dos atos do
         Boletim não registra SIAPE. A fonte oficial é o <strong>Boletim de Serviço da UFF</strong>: confira sempre o ato de origem.
       </p>
     </div>

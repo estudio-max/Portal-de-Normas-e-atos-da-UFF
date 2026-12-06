@@ -60,6 +60,12 @@ jobs:
       - name: Regressão dos requisitos do RSC
         run: npx tsx tools/teste_rsc_requisitos.ts
 
+      # Simulador de pontuação do RSC: catálogo dos Anexos, limiares do art. 15 §1º,
+      # critérios distintos e exigência específica. Um número errado aqui chega ao
+      # servidor como estimativa de direito.
+      - name: Regressão da pontuação do RSC
+        run: npx tsx tools/teste_rsc_pontuacao.ts
+
       # A migração do núcleo analítico é aplicada à mão no phpMyAdmin, sem SSH e
       # sem rollback barato. Este teste lê o .sql como texto e reprova o que só
       # se descobriria no meio da janela de deploy: SQL de MySQL 8, tabela sem
