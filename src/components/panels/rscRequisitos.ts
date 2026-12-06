@@ -30,7 +30,11 @@
 // CRSC-UFF; quem escreve o memorial é a pessoa.
 //
 // ─────────────────────────────────────────────────────────────────────────────
-// ⚠️ O SELO ESTÁ DESLIGADO DESDE 17/08/2026 — DECISÃO DA GESTÃO, NÃO DEFEITO
+// A CHAVE DE EXIBIÇÃO — e por que ela existe
+//
+// O selo ficou desligado de 17/08/2026 a 06/12/2026 por decisão da gestão,
+// não por defeito, e foi religado quando a PROGEPE reviu a decisão. A chave
+// fica para o caso de ela voltar a mudar.
 //
 // A gestora da PROGEPE avaliou que exibir o selo cria risco de o servidor
 // entender que o direito está reconhecido e cobrá-lo — **mesmo com o texto
@@ -42,16 +46,15 @@
 // não é decisão" com todas as letras e ainda assim ser lido como decisão,
 // porque quem lê está procurando uma resposta, não uma ressalva.
 //
-// O QUE FOI DESLIGADO: só a EXIBIÇÃO — o selo na tela, o resumo no topo, a
-// coluna e a legenda no PDF, e os passos da ajuda que os descrevem.
+// O QUE A CHAVE CONTROLA: só a EXIBIÇÃO — o selo na tela, o resumo no topo, a
+// coluna e a legenda no PDF. Os passos da ajuda que os descrevem NÃO seguem a
+// chave (são texto em `ajudaConteudo.tsx`): ao desligar de novo, reescreva-os
+// junto, como foi feito no commit e93fbd5.
 //
-// O QUE FICA, DE PROPÓSITO: este classificador inteiro, com os testes de
-// regressão (`tools/teste_rsc_requisitos.ts`, 45 casos) e a metodologia
-// (`docs/METODOLOGIA-RSC.md`). Apagar custaria a medição que já foi paga — foi
-// aqui que se descobriu o regex morto no singular (cobertura de 158 para 1.169)
-// e o bloco de assinatura (101 dos 112 falsos do Requisito V). Se a decisão for
-// revista, religar é trocar `false` por `true` nesta linha.
-export const SELO_RSC_ATIVO = false;
+// O classificador, os testes de regressão (`tools/teste_rsc_requisitos.ts`, 45
+// casos) e a metodologia (`docs/METODOLOGIA-RSC.md`) ficam sempre, ligada ou
+// não a chave.
+export const SELO_RSC_ATIVO = true;
 //
 // ─────────────────────────────────────────────────────────────────────────────
 // LIMITE DE ALCANCE, medido em 4.000 atos de 2025-2026 do acervo
