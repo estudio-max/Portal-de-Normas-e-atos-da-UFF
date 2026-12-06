@@ -159,7 +159,7 @@ function PortariaLink({ p }: { p: ds.JornadaPortariaRef | null }) {
   if (!p) return <span className="text-slate-400">—</span>;
   return p.link ? (
     <a href={p.link} target="_blank" rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 text-blue-600 hover:underline font-semibold">
+      className="inline-flex items-center gap-1 text-blue-700 hover:underline font-semibold">
       {p.numero}/{p.ano} <ExternalLink className="w-3 h-3" />
     </a>
   ) : <span className="font-semibold text-slate-700">{p.numero}/{p.ano}</span>;

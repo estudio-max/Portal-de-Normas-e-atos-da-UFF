@@ -242,7 +242,7 @@ export default function ActRelationships({ acts, onSelectAct }: ActRelationships
                 }`}>
                   <div className="mt-0.5 p-1.5 rounded bg-white/80 shadow-xs flex items-center justify-center">
                     {statusAudit.color === 'emerald' && <ShieldCheck className="w-4 h-4 text-emerald-600" />}
-                    {statusAudit.color === 'amber' && <GitBranch className="w-4 h-4 text-blue-600" />}
+                    {statusAudit.color === 'amber' && <GitBranch className="w-4 h-4 text-blue-700" />}
                     {statusAudit.color === 'rose' && <ShieldAlert className="w-4 h-4 text-red-600" />}
                   </div>
                   <div className="space-y-0.5">

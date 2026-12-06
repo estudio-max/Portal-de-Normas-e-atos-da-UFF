@@ -346,7 +346,7 @@ export default function DossieApi() {
           texto={a.ementa || <span className="italic text-slate-400">sem ementa</span>}
           acoes={a.linkBoletim && (
             <a href={a.linkBoletim} target="_blank" referrerPolicy="no-referrer"
-              className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 underline">
+              className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 underline">
               Abrir no Boletim <ExternalLink className="w-3 h-3" />
             </a>
           )}
@@ -369,7 +369,7 @@ export default function DossieApi() {
               <td className="px-3 py-2 whitespace-nowrap">
                 {a.linkBoletim ? (
                   <a href={a.linkBoletim} target="_blank" referrerPolicy="no-referrer"
-                    className="inline-flex items-center gap-1 text-blue-600 hover:underline text-xs font-semibold">
+                    className="inline-flex items-center gap-1 text-blue-700 hover:underline text-xs font-semibold">
                     {rotuloAto(a)} <ExternalLink className="w-3 h-3" />
                   </a>
                 ) : <span className="text-xs font-semibold text-slate-700">{rotuloAto(a)}</span>}
@@ -734,7 +734,7 @@ export default function DossieApi() {
                     ]}
                     acoes={f.linkBoletim && (
                       <a href={f.linkBoletim} target="_blank" referrerPolicy="no-referrer"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 underline">
+                        className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 underline">
                         Abrir no Boletim <ExternalLink className="w-3 h-3" />
                       </a>
                     )}
@@ -771,7 +771,7 @@ export default function DossieApi() {
                         <td className="px-3 py-2 whitespace-nowrap">
                           {f.linkBoletim ? (
                             <a href={f.linkBoletim} target="_blank" referrerPolicy="no-referrer"
-                              className="inline-flex items-center gap-1 text-blue-600 hover:underline text-xs font-semibold">
+                              className="inline-flex items-center gap-1 text-blue-700 hover:underline text-xs font-semibold">
                               {f.atoLabel} <ExternalLink className="w-3 h-3" />
                             </a>
                           ) : <span className="text-xs text-slate-500">{f.atoLabel}</span>}

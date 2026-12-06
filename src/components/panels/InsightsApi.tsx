@@ -130,7 +130,7 @@ export default function InsightsApi() {
           {/* Narrativa automática */}
           {narrativa.length > 0 && (
             <div className="bg-blue-50 border border-blue-100 rounded-lg p-3 flex items-start gap-2">
-              <Sparkles className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+              <Sparkles className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
               <div className="text-[12px] leading-relaxed text-blue-900 space-y-0.5">
                 {narrativa.map((f, i) => <p key={i} dangerouslySetInnerHTML={{ __html: destaca(f) }} />)}
               </div>
