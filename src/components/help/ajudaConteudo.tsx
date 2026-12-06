@@ -217,6 +217,13 @@ export const AJUDA: Record<string, AjudaAba> = {
       <>Repare nos selos <B>RSC · Req. I / IV / V</B>. Eles marcam os registros que correspondem
         a um dos requisitos do art. 2º da IN 129/2026 — passe o mouse para ler qual. O painel no
         topo resume quantos foram encontrados de cada tipo.</>,
+      <>No fim da página, a caixa <B>Simulação de pontuação do RSC-PCCTAE</B> soma pontos a partir
+        do que o Boletim mostrou: escolha o <B>nível que você pretende</B>, confira cada linha
+        (marque ou desmarque <B>Incluir</B>, troque o <B>item do Anexo</B>, ajuste a
+        <B>quantidade</B> e, no Anexo V, <B>Substituto</B>) e use <B>Adicionar item que não está no
+        Boletim</B> para itens de qualquer Anexo (I a VI). Os atos reconhecidos vêm com o
+        <B> menor valor</B> do Anexo, e os achados só pelo nome vêm desmarcados. O cálculo roda no
+        seu navegador: nada é enviado nem salvo, e a simulação não vai para o PDF.</>,
       <>Use <B>Exportar / Imprimir PDF</B> para gerar a lista pronta para anexar ao processo. O
         requisito sai numa coluna própria, o que ajuda a organizar a documentação <B>na ordem dos
         requisitos</B>, como o art. 18, §3º recomenda.</>,
@@ -227,12 +234,14 @@ export const AJUDA: Record<string, AjudaAba> = {
       comissão. O nome é o que alcança essa parte do acervo.</>,
     cuidado: <>Isto é <B>material de instrução, não decisão</B>. A lista mostra que existe um ato
       publicado que cita você e onde ele saiu — ela não comprova participação por si só (numa
-      banca, o avaliado também é citado), não é exaustiva, e não apura pontuação nenhuma: quem
-      avalia é a <B>CRSC-UFF</B>. O selo diz que o ato é <B>do tipo</B> que o requisito descreve,
+      banca, o avaliado também é citado), não é exaustiva, e não apura pontuação por conta própria
+      (a simulação é estimativa sua): quem avalia é a <B>CRSC-UFF</B>. O selo diz que o ato é <B>do tipo</B> que o requisito descreve,
       nunca que ele será pontuado: a IN é expressa ao dizer que atender aos requisitos objetivos
       “não assegura, por si só, a concessão” (art. 15, §8º), e não se pontua o que for
       “exclusivamente o desempenho ordinário das atribuições legais do cargo” (art. 20, §2º) —
-      isso depende do seu memorial. Além disso, <B>só 3 dos 6 requisitos</B> são detectáveis a
+      isso depende do seu memorial. A <B>simulação de pontuação</B> é só uma estimativa do que
+      <B>você</B> confirma — a duração, o nível da função e quem presidiu a comissão não estão no
+      Boletim —, e quem pontua e decide é a CRSC-UFF. Além disso, <B>só 3 dos 6 requisitos</B> são detectáveis a
       partir do Boletim: projetos (II), premiação (III) e produção científica (VI) comprovam-se
       por certificado ou publicação, e <B>a ausência de selo nunca significa ausência de
       direito</B>. A busca por nome pode trazer <B>pessoas de nome parecido</B>. Confira ato por

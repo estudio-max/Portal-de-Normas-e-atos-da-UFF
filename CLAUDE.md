@@ -802,6 +802,17 @@ dois requisitos ao mesmo tempo = 0.** Precisão do Requisito I auditada em duas
 amostras (60 e 45): ~91% estrita, ~98% contando marginais.
 Regressão no CI: `npx tsx tools/teste_rsc_requisitos.ts` (45 casos).
 
+**O simulador de pontuação soma só o que a pessoa confirma.** No fim dos
+resultados, `SimuladorRSC.tsx` (lógica em `rscPontuacao.ts`) soma pontos pelos
+Anexos I a VI da IN 129/2026: atos detectados entram com o MENOR valor plausível
+do Anexo (editável), itens de qualquer Anexo podem ser acrescentados à mão, os
+achados só pelo nome entram desmarcados, e o aviso "Simulação — não é decisão"
+fica junto do total. Roda no navegador (sem rede, sem `localStorage`) e **não vai
+para o PDF**. A chave `SIMULADOR_RSC_ATIVO` (em `rscPontuacao.ts`) o desliga, e
+ele só aparece com `SELO_RSC_ATIVO` também ligado. Regressão:
+`npx tsx tools/teste_rsc_pontuacao.ts`. Detalhes em
+[`docs/METODOLOGIA-RSC.md`](docs/METODOLOGIA-RSC.md) §6.1.
+
 **A cor do selo precisa estar no mapa do fotofobia.** `text-indigo-800` e
 `text-indigo-900` NÃO estão (só o `700`), e o efeito é escuro sobre escuro sem
 erro nenhum no console — medido no navegador, davam `oklch(0.398)` sobre fundo

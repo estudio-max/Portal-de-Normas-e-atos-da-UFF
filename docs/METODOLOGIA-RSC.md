@@ -240,8 +240,51 @@ no acervo inteiro ainda não foi medido.
   se a função é remunerada. Marca V, que é o caso dominante.
 - **O nível do CD/FG não é conhecido.** O Anexo V pontua diferente para CD-02,
   CD-03/04, FG-01/02 e FG-03+. A ementa raramente traz o nível junto da
-  designação da pessoa. Por isso o selo nomeia o requisito e nunca a pontuação.
+  designação da pessoa. Por isso o selo nomeia o requisito e nunca a pontuação: o selo continua sem
+  pontuar, e só o simulador (§6.1) pontua — e apenas o que a pessoa confirma.
 - **Requisitos II, III e VI seguem fora**, conforme §3.
+
+## 6.1 Simulação de pontuação
+
+Abaixo dos resultados do Meu SIAPE há uma caixa que soma pontos (IN 129/2026,
+art. 14 §1º, art. 15 §1º e Anexos I a VI). Código em
+`src/components/panels/rscPontuacao.ts` (lógica pura) e `SimuladorRSC.tsx`;
+regressão em `tools/teste_rsc_pontuacao.ts`. Chave: `SIMULADOR_RSC_ATIVO`, que só
+vale com `SELO_RSC_ATIVO` ligado. Decisões e o porquê de cada uma:
+
+- **Atos que o portal detecta (Req. I, IV, V) entram pré-preenchidos com o MENOR
+  valor plausível do Anexo** (I item 3, IV item 2, V item 4 titular), editável.
+  O Boletim não traz duração, nível da função nem quem presidiu a comissão, e
+  superestimar é o erro caro: o servidor lê o total como direito. Só código
+  explícito (`CD-2`, `FG-01`…) escolhe o item do Anexo V, e "substitut" marca
+  substituto.
+- **A pessoa pode acrescentar à mão itens de QUALQUER Anexo (I a VI)**, inclusive
+  II, III e VI, que o Boletim não mostra (§3). Sem isso a simulação ignoraria
+  justamente o que o portal não alcança, e a exigência específica dos níveis
+  IV a VI (art. 15 §1º) ficaria impossível de atender na tela.
+- **Atos achados só pelo nome entram desmarcados** (o nome pode estar ali por
+  assinatura ou ser de homônimo), e não entram nunca se o nome divergir da
+  matrícula. Uma linha = um item e o mesmo ato não vira duas linhas (art. 15 §6º).
+- **Critério distinto = par (Anexo, item).** Linha não incluída ou com quantidade
+  0 não conta. Dispensa de função não gera linha (mesma razão do §3).
+- **Fora do PDF.** Número simulado não se anexa a processo; o documento exportado
+  segue só com os atos e a referência do BS.
+- **Nada é enviado ou salvo.** Sem rede, sem `localStorage`: o estado vive no
+  `useState` e some ao recarregar.
+- **Aviso junto do total**, não no rodapé: estimativa do que a pessoa confirma;
+  decide a CRSC-UFF (art. 15 §8º e art. 20 §3º); desempenho ordinário não pontua
+  (art. 20 §2º); cada atividade conta uma vez (art. 15 §6º). A palavra "elegível"
+  continua proibida (§2); o diagnóstico diz "os mínimos estão atingidos na
+  simulação — isso não garante a concessão".
+- **Sugestões** são determinísticas e sempre em linguagem de possibilidade ("se
+  você tiver…"): itens que atenderiam a exigência específica, os de maior
+  pontuação ainda não usados (critérios) ou os que cobrem a diferença (pontos).
+
+Pontos de transcrição da IN a conferir se o Anexo mudar: a unidade do Anexo II
+item 9 saiu do PDF como "Por capacitaçã o" (lida "Por capacitação"); o texto do
+Anexo II item 10 se parte na quebra de página (a unidade e o 1 ponto vêm antes do
+fim da frase); o cabeçalho "Ponto s" do Anexo III; `CD-1`, que o Anexo V não
+nomeia, é tratado como "CD-02 ou equivalente" (item 1).
 
 ## 7. Se a IN mudar
 
