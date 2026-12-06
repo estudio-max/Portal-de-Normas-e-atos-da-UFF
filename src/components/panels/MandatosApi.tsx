@@ -171,7 +171,7 @@ export default function MandatosApi() {
             <div className="text-2xl font-bold text-orange-700 mt-0.5">{kpis.ano}</div>
           </div>
           <div className="border border-slate-200 rounded-md p-2">
-            <div className="text-[11px] font-bold text-blue-600 uppercase tracking-wider">Vencidos há pouco</div>
+            <div className="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Vencidos há pouco</div>
             <div className="text-2xl font-bold text-blue-700 mt-0.5">{kpis.recente}</div>
           </div>
         </div>
@@ -249,7 +249,7 @@ export default function MandatosApi() {
                     <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
                       {s.linkBoletim ? (
                         <a href={s.linkBoletim} target="_blank" referrerPolicy="no-referrer"
-                          className="inline-flex items-center gap-1 text-blue-600 hover:underline text-[12px] font-semibold">
+                          className="inline-flex items-center gap-1 text-blue-700 hover:underline text-[12px] font-semibold">
                           {s.atoLabel} <ExternalLink className="w-3 h-3" />
                         </a>
                       ) : <span className="text-[12px] text-slate-500 font-semibold">{s.atoLabel}</span>}

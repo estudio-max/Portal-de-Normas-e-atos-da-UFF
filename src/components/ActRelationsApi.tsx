@@ -40,7 +40,7 @@ export default function ActRelationsApi() {
     const rev = refs.find(r => r.relacao === 'Revoga');
     const alt = refs.filter(r => r.relacao === 'Altera');
     if (rev) return { cor: 'rose', icone: <ShieldAlert className="w-4 h-4 text-red-600" />, titulo: 'Documento Revogado e Inativo', desc: `Este ato foi REVOGADO por ${rev.porLabel}. Suas regras não estão mais em vigor.`, causa: rev };
-    if (alt.length) return { cor: 'amber', icone: <GitBranch className="w-4 h-4 text-blue-600" />, titulo: 'Vigência com Alterações Parciais', desc: `Este ato foi ALTERADO por ${alt.length} ato(s) posterior(es). Leia em conjunto com eles.`, causa: alt[0] };
+    if (alt.length) return { cor: 'amber', icone: <GitBranch className="w-4 h-4 text-blue-700" />, titulo: 'Vigência com Alterações Parciais', desc: `Este ato foi ALTERADO por ${alt.length} ato(s) posterior(es). Leia em conjunto com eles.`, causa: alt[0] };
     if (sel.status === 'Revogado') return { cor: 'rose', icone: <ShieldAlert className="w-4 h-4 text-red-600" />, titulo: 'Revogado', desc: 'Classificado como revogado nos registros do portal.' };
     return { cor: 'emerald', icone: <ShieldCheck className="w-4 h-4 text-emerald-600" />, titulo: 'Vigência Plena (Vigente)', desc: 'Nenhuma revogação ou alteração registrada. Presume-se ativo.' };
   })();

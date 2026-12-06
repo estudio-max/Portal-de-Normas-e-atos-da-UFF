@@ -272,7 +272,7 @@ export default function CooperacaoApi() {
                   texto={a.ementa}
                   acoes={a.link && (
                     <a href={a.link} target="_blank" rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 underline">
+                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 underline">
                       Abrir no Boletim <ExternalLink className="w-3 h-3" />
                     </a>
                   )}
@@ -313,7 +313,7 @@ export default function CooperacaoApi() {
                       <td className="px-3 py-1.5 text-xs whitespace-nowrap">
                         {a.link ? (
                           <a href={a.link} target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-blue-600 hover:underline font-semibold">
+                            className="inline-flex items-center gap-1 text-blue-700 hover:underline font-semibold">
                             {a.numero} <ExternalLink className="w-3 h-3" />
                           </a>
                         ) : <span className="font-semibold">{a.numero}</span>}

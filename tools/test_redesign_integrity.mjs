@@ -557,6 +557,18 @@ for (const fonte of fontesTsx) {
     'Support text must not use #A0AEC0, which fails the contrast minimum on white.');
 }
 
+// Azul de link. `text-blue-600` não está na lista de conversão do fotofobia
+// (só `blue-700`/`blue-800`), então fica azul-médio sobre fundo escuro: MEDIDO
+// em 06/12/2026 no link "Boletim" do Meu SIAPE, 3,12:1. Eram 16 usos em 10
+// arquivos — links "Abrir no Boletim", rótulos e ícones. Varre `src/` inteiro,
+// ignorando comentário de linha (o ReportarProblema explica a regra em um).
+for (const arq of (await readdir('src', { recursive: true }))
+  .filter(f => /\.(tsx|ts)$/.test(f)).map(f => `src/${f.replace(/\\/g, '/')}`)) {
+  const codigo = (await read(arq)).split('\n').filter(l => !/^\s*(\/\/|\*|\{\/\*)/.test(l)).join('\n');
+  assert.doesNotMatch(codigo, /text-blue-600/,
+    `${arq}: text-blue-600 is not converted by the low-light skin (3,12:1 on dark); use text-blue-700.`);
+}
+
 // O verde institucional como COR DE TEXTO. `#006400` não está na lista de
 // conversão do fotofobia, então atravessa a troca de tema intacto e fica
 // verde-escuro sobre fundo escuro — sem erro nenhum no console, que é como esta

@@ -138,7 +138,7 @@ export default function ChefiasApi() {
                 ]}
                 acoes={c.linkBoletim
                   ? <a href={c.linkBoletim} target="_blank" referrerPolicy="no-referrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 underline">
+                      className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 underline">
                       {c.atoLabel} <ExternalLink className="w-3 h-3" />
                     </a>
                   : <span className="text-xs text-slate-500">{c.atoLabel}</span>}
@@ -170,7 +170,7 @@ export default function ChefiasApi() {
                     <td className="px-3 py-2 whitespace-nowrap">
                       {c.linkBoletim ? (
                         <a href={c.linkBoletim} target="_blank" referrerPolicy="no-referrer"
-                          className="inline-flex items-center gap-1 text-blue-600 hover:underline text-xs font-semibold">
+                          className="inline-flex items-center gap-1 text-blue-700 hover:underline text-xs font-semibold">
                           {c.atoLabel} <ExternalLink className="w-3 h-3" />
                         </a>
                       ) : <span className="text-xs text-slate-500">{c.atoLabel}</span>}
