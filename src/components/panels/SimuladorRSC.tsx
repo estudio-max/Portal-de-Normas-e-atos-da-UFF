@@ -76,7 +76,7 @@ export default function SimuladorRSC({ funcoes, atos, porNome, divergente }: Pro
 
   const av = useMemo(() => avaliar(linhas, nivel), [linhas, nivel]);
   const info = getNivel(nivel);
-  const temPorNome = linhas.some(l => l.id.startsWith('n'));
+  const temPorNome = linhas.some(l => l.fonte === 'nome');
 
   const renderLinha = (l: LinhaSim) => {
     const it = getItem(l.req, l.item);
@@ -102,6 +102,17 @@ export default function SimuladorRSC({ funcoes, atos, porNome, divergente }: Pro
                     className="ml-2 inline-flex items-center gap-1 font-bold text-blue-700 underline">
                     Boletim <ExternalLink className="w-3 h-3" />
                   </a>
+                )}
+                {/* Diz POR QUE a linha veio marcada ou não. Sem isto, a
+                    diferença entre marcadas e desmarcadas parecia arbitrária —
+                    foi a primeira pergunta de quem usou a tela. */}
+                {l.fonte && (
+                  <span className={`ml-2 inline-block rounded border px-1.5 py-0.5 text-[11px] font-bold ${
+                    l.fonte === 'matricula'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-slate-100 text-slate-700 border-slate-200'}`}>
+                    {l.fonte === 'matricula' ? 'achado pela matrícula' : 'achado pelo nome — confira'}
+                  </span>
                 )}
                 <div className="text-slate-600">{cort(l.descricao, 140)}</div>
               </>

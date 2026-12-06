@@ -128,6 +128,8 @@ let ls = linhasDoBoletim([fn('designar', 'Coordenador FG-1'), fn('dispensar', 'C
 t(ls.length === 3, `dispensa não gera linha; nome entra: ${ls.length}`);
 t(ls[0].req === 'V' && ls[0].item === 3 && ls[0].incluido, 'função vira linha V incluída');
 t(ls[1].req === 'I' && ls[1].incluido && ls[2].req === 'I' && !ls[2].incluido, 'ato por matrícula incluído; por nome desmarcado');
+t(ls[0].fonte === 'matricula' && ls[1].fonte === 'matricula' && ls[2].fonte === 'nome',
+  `etiqueta de origem: ${ls.map(l => l.fonte).join(',')}`);
 ls = linhasDoBoletim([], [ato('1', eI)], { atos: [ato('2', eI)] }, true);
 t(ls.length === 1, 'nome divergente: atos por nome não viram linha');
 ls = linhasDoBoletim([], [ato('1', eI), ato('1', eI)], null, false);
