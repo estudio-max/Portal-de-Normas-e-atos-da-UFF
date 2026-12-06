@@ -612,8 +612,8 @@ export default function DossieApi() {
                 erro é maior e tem conserto imediato pelo próprio usuário. */}
             {divergente && (
               <div className="mt-2 flex items-start gap-2 p-2 rounded border border-red-300 bg-red-50">
-                <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-                <p className="text-[12px] text-red-800 leading-relaxed">
+                <AlertTriangle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
+                <p className="text-[12px] text-red-700 leading-relaxed">
                   <strong>O nome informado não é o desta matrícula.</strong> Segundo o acervo, o SIAPE {r.siape} é de{' '}
                   <strong>{r.nomes.join(' · ') || 'titular não identificado'}</strong>, e você buscou por{' '}
                   <strong>“{r.porNome?.termo}”</strong>. Os dois blocos abaixo são de <strong>pessoas diferentes</strong> — e o

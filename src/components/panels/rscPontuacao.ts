@@ -247,6 +247,13 @@ function statusNivel(n: NivelInfo, total: number, criterios: number, reqs: Set<R
     atingido: !faltaPontos && !faltaCriterios && exigenciaOk };
 }
 
+// Itens que um técnico-administrativo costuma ter, do mais ao menos frequente —
+// ordem de curadoria, não da IN. É o que as sugestões oferecem primeiro.
+export const SUGERIVEIS = [
+  'I:3', 'I:2', 'IV:3', 'IV:2', 'IV:7', 'II:2', 'II:5', 'II:7', 'II:9', 'II:11',
+  'VI:14', 'VI:15', 'VI:12', 'VI:11', 'VI:13', 'II:1', 'VI:10', 'VI:7', 'VI:8',
+];
+
 const plural = (n: number) => `${n} ${n === 1 ? 'critério distinto' : 'critérios distintos'}`;
 
 export function avaliar(linhas: LinhaSim[], nivelAlvo: Nivel): Avaliacao {
@@ -261,8 +268,16 @@ export function avaliar(linhas: LinhaSim[], nivelAlvo: Nivel): Avaliacao {
   const excedente = alvo.atingido ? total - info.pontos : 0;
 
   const livres = ANEXO_ITENS.filter(it => !usados.has(`${it.req}:${it.item}`));
+  // Sugestão vem dos itens COMUNS na trajetória de um TAE, na ordem da lista
+  // `SUGERIVEIS`; só depois os demais, por pontos. Ordenar só por pontos sugeria
+  // carta patente, protótipo e prêmio internacional a todo mundo — "se você
+  // tiver" algo que quase ninguém tem não é diagnóstico, é ruído.
+  const rank = (it: AnexoItem) => {
+    const i = SUGERIVEIS.indexOf(`${it.req}:${it.item}`);
+    return i < 0 ? SUGERIVEIS.length : i;
+  };
   const maior = (xs: AnexoItem[]) =>
-    [...xs].sort((a, b) => b.pontos - a.pontos || a.req.localeCompare(b.req) || a.item - b.item);
+    [...xs].sort((a, b) => rank(a) - rank(b) || b.pontos - a.pontos || a.req.localeCompare(b.req) || a.item - b.item);
   const sugestoes: string[] = [];
   const jaSugeridos = new Set<AnexoItem>();
 
@@ -278,11 +293,12 @@ export function avaliar(linhas: LinhaSim[], nivelAlvo: Nivel): Avaliacao {
     const exemplos = maior(livres.filter(it => !jaSugeridos.has(it))).slice(0, 3);
     sugestoes.push(
       `Faltam ${plural(alvo.faltaCriterios)}. ` +
-      `Se você tiver, itens ainda não usados de maior pontuação: ${exemplos.map(nomeItem).join('; ')}.`);
+      `Se você tiver, itens comuns que ainda não estão na simulação: ${exemplos.map(nomeItem).join('; ')}.`);
   } else if (alvo.faltaPontos > 0) {
-    // Só pontos: os itens livres que cobrem a diferença sozinhos, do mais justo ao mais folgado.
-    const cobrem = livres.filter(it => it.pontos >= alvo.faltaPontos).sort((a, b) => a.pontos - b.pontos || a.item - b.item);
-    const exemplos = (cobrem.length ? cobrem : maior(livres)).slice(0, 2);
+    // Só pontos: itens comuns que cobrem a diferença sozinhos; senão, comuns para somar.
+    const comuns = maior(livres).filter(it => rank(it) < SUGERIVEIS.length);
+    const cobrem = comuns.filter(it => it.pontos >= alvo.faltaPontos);
+    const exemplos = (cobrem.length ? cobrem : comuns).slice(0, 2);
     sugestoes.push(
       `Faltam ${fmt(alvo.faltaPontos)} pontos. Se você tiver, ` +
       (cobrem.length ? 'um destes itens cobre a diferença' : 'combinar itens como estes ajuda') +

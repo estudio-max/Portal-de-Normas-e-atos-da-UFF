@@ -89,6 +89,12 @@ a = avaliar([lin('V', 1, { quantidade: 2 }), lin('I', 3), lin('I', 2), lin('IV',
 t(a.alvo.faltaPontos === 1.5 && a.alvo.faltaCriterios === 0 && a.alvo.exigenciaOk, 'só faltam pontos');
 t(a.sugestoes.length === 1 && a.sugestoes[0].includes('Faltam 1,5 pontos') && a.sugestoes[0].includes('Se você tiver'),
   `sugestão de pontos: ${a.sugestoes[0]}`);
+// sugestão oferece o que um TAE costuma ter, não patente/protótipo/prêmio internacional
+{
+  const s = avaliar([lin('V', 4, { quantidade: 2 })], 'IV').sugestoes.join(' ');
+  t(!/Carta patente|protótipos|internacional/.test(s) && s.includes('Anexo I, item 3'),
+    `sugestões priorizam itens comuns: ${s.slice(0, 160)}`);
+}
 t(!a.sugestoes.join(' ').match(/eleg[ií]vel/i) && !a.diagnostico.match(/eleg[ií]vel/i), 'sem a palavra "elegível"');
 
 // fmt

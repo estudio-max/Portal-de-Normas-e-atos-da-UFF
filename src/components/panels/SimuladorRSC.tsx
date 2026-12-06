@@ -99,7 +99,7 @@ export default function SimuladorRSC({ funcoes, atos, porNome, divergente }: Pro
                 <strong>{l.atoLabel}</strong>
                 {l.link && (
                   <a href={l.link} target="_blank" referrerPolicy="no-referrer"
-                    className="ml-2 inline-flex items-center gap-1 font-bold text-blue-600 underline">
+                    className="ml-2 inline-flex items-center gap-1 font-bold text-blue-700 underline">
                     Boletim <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
@@ -182,9 +182,11 @@ export default function SimuladorRSC({ funcoes, atos, porNome, divergente }: Pro
           <Plus className="w-3.5 h-3.5" /> Adicionar item que não está no Boletim
         </button>
 
-        <div aria-live="polite" className="space-y-2">
+        {/* `aria-live` só no número e no diagnóstico: no bloco inteiro, o leitor
+            de tela releria o aviso longo a cada tecla digitada na quantidade. */}
+        <div className="space-y-2">
           <div className="rounded border border-slate-200 bg-slate-50 p-2.5 space-y-2">
-            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[13px] text-slate-700">
+            <div aria-live="polite" className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[13px] text-slate-700">
               <span>Total estimado: <strong className="text-base">{fmt(av.total)}</strong> de {info.pontos} pontos</span>
               <span>Critérios distintos: <strong>{av.criterios}</strong> de {info.criterios}</span>
               <span>
@@ -200,8 +202,8 @@ export default function SimuladorRSC({ funcoes, atos, porNome, divergente }: Pro
             {/* O aviso mora JUNTO do número, não no rodapé: é o que impede o
                 total de ser lido como resultado. */}
             <div className="flex items-start gap-2 p-2 rounded border border-red-300 bg-red-50">
-              <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-              <div className="text-[12px] text-red-800 leading-relaxed space-y-1">
+              <AlertTriangle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
+              <div className="text-[12px] text-red-700 leading-relaxed space-y-1">
                 <p><strong>Simulação — não é decisão.</strong> É uma estimativa a partir do que <strong>você</strong> confirma.
                   Quem pontua e decide é a <strong>CRSC-UFF</strong>: atender aos requisitos objetivos “não assegura, por si só,
                   a concessão” (art. 15, §8º e art. 20, §3º).</p>
@@ -224,7 +226,7 @@ export default function SimuladorRSC({ funcoes, atos, porNome, divergente }: Pro
             ))}
           </ul>
 
-          <p className="text-[13px] text-slate-700 leading-relaxed"><strong>{av.diagnostico}</strong></p>
+          <p aria-live="polite" className="text-[13px] text-slate-700 leading-relaxed"><strong>{av.diagnostico}</strong></p>
           {av.alvo.atingido && av.excedente > 0 && (
             <p className="text-[12px] text-slate-600">
               Saldo excedente: {fmt(av.excedente)} pontos, que a IN registra como saldo para concessões futuras (art. 15, §3º).
